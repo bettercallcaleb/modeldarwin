@@ -41,6 +41,11 @@ This release implements the last stage and provides saved state from the precedi
 
 Four snapshots, 177–279 KiB each, from two synthetic road layouts. The CPU renderer matched the originating runtime exactly across 36 tested views (RGB, depth, semantic labels and paint masks). Local warmed HTTP rendering averaged 33 ms on the development machine. These measure rendering fidelity and local performance, not real-road accuracy or deployment guarantees. See [validation](docs/validation.json) and [scope and provenance](docs/PROVENANCE.md).
 
+## Research methods and results
+
+- [Technical roadmap and implementation recipe](docs/TECHNICAL_ROADMAP.md): selected architecture, camera geometry, training budgets, fusion rules and validation protocol.
+- [Experiment registry](docs/EXPERIMENT_REGISTRY.md): positive results, rejected approaches, privileged controls and measured tradeoffs.
+
 ## Roadmap
 
 - Package perception and checkpoint dependencies with reproducible commands.
