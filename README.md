@@ -1,58 +1,102 @@
-# ModelDarwin
+<h1 align="center">ModelDarwin</h1>
+<p align="center"><strong>Four cameras. One persistent world.</strong></p>
+<p align="center">From surround RGB to an explorable 3D road world.<br>Not a video. Not a view-locked image. A world you can look at again.</p>
+<p align="center">
+  <a href="https://github.com/bettercallcaleb/modeldarwin/releases/tag/v0.1.0"><img alt="Research preview v0.1.0" src="https://img.shields.io/badge/Research%20Preview-v0.1.0-3279c8"></a>
+  <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-777"></a>
+  <img alt="CPU viewer" src="https://img.shields.io/badge/Viewer-CPU%20only-238636">
+</p>
 
-**Four Cameras. One Persistent World.**
+![One reconstructed world from three viewpoints](docs/world-showcase.png)
 
-ModelDarwin explores persistent, low-resolution 3D road-world reconstruction from surround RGB cameras and calibrated poses.
+<p align="center"><a href="#quick-start">Run the viewer</a> · <a href="docs/TECHNICAL_ROADMAP.md">Build the system</a> · <a href="docs/EXPERIMENT_REGISTRY.md">Explore 77 experiment records</a></p>
 
-## Research preview v0.1 — World Explorer
+## The world is the state. Not the frame.
 
-This first open-source release contains the portable CPU renderer, snapshot format, interactive local browser viewer, and four reconstructed synthetic world snapshots. It does **not** yet contain the perception pipeline, model weights, or training data. Explore reconstructed 3D state rather than replay a video.
+Most novel-view pipelines ask how to generate the next image. ModelDarwin asks a different question: **what if the system maintains a 3D world, and an image is simply one way to observe it?**
 
-![World Explorer](docs/viewer-desktop.png)
+Our research prototype takes four calibrated RGB cameras, reconstructs local road geometry, tracks vehicles and pedestrians, and accumulates observed road markings in a persistent spatial representation. Perception and rendering are separate. You can turn the camera without running the neural networks again.
+
+<p align="center"><img src="docs/world-orbit.gif" width="384" alt="360-degree CPU-rendered orbit of the same reconstructed world snapshot"></p>
+<p align="center"><em>Actual 360° render of one saved synthetic world. No video replay, target RGB frames, or generative enhancement.</em></p>
+
+| 77 | 36/36 | 177–279 KiB | ~33 ms |
+|:---:|:---:|:---:|:---:|
+| Documented experiment records | Exact render comparisons | Saved world snapshots | Mean warm local HTTP render |
+
+The numbers describe the research archive and validated CPU viewer, not real-world reconstruction accuracy or live-driving throughput.
+
+## What you can run today
+
+**Research Preview v0.1 — World Explorer** ships a CPU renderer, a portable NPZ world-state format, four reconstructed snapshots from two synthetic road layouts, and a local interactive browser viewer. Orbit the world, change the elevation, and zoom freely. No GPU, PyTorch, external service, or model weights needed to view the included worlds.
+
+The upstream perception and training pipeline remains a research prototype; its technical methods and results are documented, but its code, weights and capture datasets are not yet packaged for public reproduction.
 
 ## Quick start
 
-Tested with Python 3.13.5 on Ubuntu. Clone this repository, then:
+Tested on Ubuntu with Python 3.13.5.
 
 ```bash
+git clone https://github.com/bettercallcaleb/modeldarwin.git
+cd modeldarwin
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 NUMBA_NUM_THREADS=4 python viewer.py
 ```
 
-Open http://127.0.0.1:8765. Choose a snapshot and change orbit, elevation, and distance. The first render may take several seconds for compilation. No GPU, PyTorch, model weights or external service is required.
+Open **http://127.0.0.1:8765**. The first render may take several seconds for Numba compilation.
 
-To render a single image:
+Render an individual view from the command line:
 
 ```bash
 python snapshot.py snapshots/world-794-239.npz --azimuth 90 --out view.png
 ```
 
-Run regression tests: `python -m unittest discover -s tests`.
+Regression tests: `python -m unittest discover -s tests`.
 
-## Architecture under research
+## How the research system works
 
-Four RGB cameras + known poses → perception → persistent road / vertical voxel / TSDF / paint / actor state → independent renderer.
+```mermaid
+flowchart TD
+    RGB["4 synchronized RGB cameras + poses"] --> BEV["Depth-supervised BEV perception"]
+    RGB --> SEM["Native-resolution semantics"]
+    BEV --> ACT["Guarded actor tracking"]
+    BEV --> GEO["Verified vertical geometry + gated TSDF"]
+    SEM --> ROAD["Road and sidewalk evidence"]
+    SEM --> PAINT["Observed road paint"]
+    ACT --> STATE["Persistent local 3D world"]
+    GEO --> STATE
+    ROAD --> STATE
+    PAINT --> STATE
+    STATE --> NPZ["Portable world snapshot"]
+    NPZ --> VIEW["CPU renderer / free-view explorer"]
+```
 
-This release implements the last stage and provides saved state from the preceding research pipeline. Snapshots contain no source or target RGB frames. Unknown space is not filled with invented geometry.
+The published renderer consumes the final saved world state. Unknown surfaces stay gray rather than being filled with invented geometry.
 
-## Evidence
+## What worked. What didn't.
 
-Four snapshots, 177–279 KiB each, from two synthetic road layouts. The CPU renderer matched the originating runtime exactly across 36 tested views (RGB, depth, semantic labels and paint masks). Local warmed HTTP rendering averaged 33 ms on the development machine. These measure rendering fidelity and local performance, not real-road accuracy or deployment guarantees. See [validation](docs/validation.json) and [scope and provenance](docs/PROVENANCE.md).
+We publish the experiments that failed as well as the ones we kept. The goal is to make the engineering path shorter for anyone building a similar system.
 
-## Research methods and results
+| Tested method | Evidence from our synthetic benchmark |
+|---|---|
+| Topology-diverse BEV training | Strict actor F1: 56.45% → 61.83% on new topology |
+| Verified static evidence | Correct static surface: 42.02% → 64.27% on complex scenes |
+| Boundary-aware road segmentation | Road boundary F1: 40.74% → 72.89% |
+| Persistent road paint | Tolerant F1: 63.68% → 76.94% |
+| Direct RGB synthesis, long actor coasting, naive voxel accumulation | Rejected or superseded |
+| Small-object depth correction and dynamic triangulation | Insufficient end-to-end gains in tested settings |
 
-- [Technical roadmap and implementation recipe](docs/TECHNICAL_ROADMAP.md): selected architecture, camera geometry, training budgets, fusion rules and validation protocol.
-- [Experiment registry](docs/EXPERIMENT_REGISTRY.md): positive results, rejected approaches, privileged controls and measured tradeoffs.
+These comparisons use their respective experiment denominators and are not a single benchmark score. See the detailed conditions, controls, and limitations:
 
-## Roadmap
+- **[Technical Roadmap](docs/TECHNICAL_ROADMAP.md)** — camera geometry, network architecture, training budget, fusion and evaluation recipe.
+- **[Experiment Registry](docs/EXPERIMENT_REGISTRY.md)** — 77 research records spanning novel-view synthesis, detection, tracking, geometry, depth and integration.
+- **[Validation data](docs/validation.json)** — exact viewer comparisons.
+- **[Provenance](docs/PROVENANCE.md)** — released files and research scope.
 
-- Package perception and checkpoint dependencies with reproducible commands.
-- Verify redistribution rights for training inputs and model weights before release.
-- Explore a static-site browser renderer.
-- Evaluate fresh scenes and real-world inputs separately.
+## Next
 
-No affiliation with Tesla. This is an experimental visualization project, not an autonomous driving or safety system.
+Package perception for independent reconstruction, audit checkpoint redistribution, explore browser-native rendering, and separately evaluate real-world inputs. This is a research project, not an autonomous driving or safety system. No affiliation with Tesla.
 
-Code and included generated snapshots and preview images: Apache-2.0. Third-party dependencies retain their own licenses.
+Apache-2.0 for the released code, generated snapshots and preview images. Third-party dependencies retain their own licenses.
