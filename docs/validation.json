@@ -1,0 +1,246 @@
+{
+  "794-96": {
+    "bytes": 184048,
+    "actors": 11,
+    "tests": [
+      {
+        "view": "reference",
+        "exact": true,
+        "ms": 4884.203674737364,
+        "unknown": 0.2359466552734375
+      },
+      {
+        "view": "orbit-0",
+        "exact": true,
+        "ms": 29.90927081555128,
+        "unknown": 0.193756103515625
+      },
+      {
+        "view": "orbit-45",
+        "exact": true,
+        "ms": 29.148830100893974,
+        "unknown": 0.2022857666015625
+      },
+      {
+        "view": "orbit-90",
+        "exact": true,
+        "ms": 29.657061211764812,
+        "unknown": 0.1801605224609375
+      },
+      {
+        "view": "orbit-135",
+        "exact": true,
+        "ms": 29.355560895055532,
+        "unknown": 0.149627685546875
+      },
+      {
+        "view": "orbit-180",
+        "exact": true,
+        "ms": 29.829181265085936,
+        "unknown": 0.1222991943359375
+      },
+      {
+        "view": "orbit-225",
+        "exact": true,
+        "ms": 32.29035995900631,
+        "unknown": 0.1371307373046875
+      },
+      {
+        "view": "orbit-270",
+        "exact": true,
+        "ms": 33.97928923368454,
+        "unknown": 0.1658477783203125
+      },
+      {
+        "view": "orbit-315",
+        "exact": true,
+        "ms": 32.377419993281364,
+        "unknown": 0.1875457763671875
+      }
+    ],
+    "frame": 96
+  },
+  "794-239": {
+    "bytes": 280305,
+    "actors": 10,
+    "tests": [
+      {
+        "view": "reference",
+        "exact": true,
+        "ms": 29.044590424746275,
+        "unknown": 0.268890380859375
+      },
+      {
+        "view": "orbit-0",
+        "exact": true,
+        "ms": 28.351441025733948,
+        "unknown": 0.22491455078125
+      },
+      {
+        "view": "orbit-45",
+        "exact": true,
+        "ms": 27.056191116571426,
+        "unknown": 0.2459564208984375
+      },
+      {
+        "view": "orbit-90",
+        "exact": true,
+        "ms": 27.00309082865715,
+        "unknown": 0.195159912109375
+      },
+      {
+        "view": "orbit-135",
+        "exact": true,
+        "ms": 30.55418888106942,
+        "unknown": 0.1789703369140625
+      },
+      {
+        "view": "orbit-180",
+        "exact": true,
+        "ms": 31.345109455287457,
+        "unknown": 0.105682373046875
+      },
+      {
+        "view": "orbit-225",
+        "exact": true,
+        "ms": 31.517439056187868,
+        "unknown": 0.0765380859375
+      },
+      {
+        "view": "orbit-270",
+        "exact": true,
+        "ms": 31.526459380984306,
+        "unknown": 0.1433868408203125
+      },
+      {
+        "view": "orbit-315",
+        "exact": true,
+        "ms": 29.67166993767023,
+        "unknown": 0.17926025390625
+      }
+    ],
+    "frame": 239
+  },
+  "795-96": {
+    "bytes": 181585,
+    "actors": 11,
+    "tests": [
+      {
+        "view": "reference",
+        "exact": true,
+        "ms": 30.90064926072955,
+        "unknown": 0.2351837158203125
+      },
+      {
+        "view": "orbit-0",
+        "exact": true,
+        "ms": 30.05747916176915,
+        "unknown": 0.195037841796875
+      },
+      {
+        "view": "orbit-45",
+        "exact": true,
+        "ms": 31.402588821947575,
+        "unknown": 0.1799163818359375
+      },
+      {
+        "view": "orbit-90",
+        "exact": true,
+        "ms": 32.759848050773144,
+        "unknown": 0.1403350830078125
+      },
+      {
+        "view": "orbit-135",
+        "exact": true,
+        "ms": 32.09388814866543,
+        "unknown": 0.1323699951171875
+      },
+      {
+        "view": "orbit-180",
+        "exact": true,
+        "ms": 31.777807977050543,
+        "unknown": 0.1427154541015625
+      },
+      {
+        "view": "orbit-225",
+        "exact": true,
+        "ms": 30.97072895616293,
+        "unknown": 0.1498870849609375
+      },
+      {
+        "view": "orbit-270",
+        "exact": true,
+        "ms": 28.237410355359316,
+        "unknown": 0.1644134521484375
+      },
+      {
+        "view": "orbit-315",
+        "exact": true,
+        "ms": 30.540038831532,
+        "unknown": 0.1922454833984375
+      }
+    ],
+    "frame": 96
+  },
+  "795-239": {
+    "bytes": 285553,
+    "actors": 6,
+    "tests": [
+      {
+        "view": "reference",
+        "exact": true,
+        "ms": 25.354150217026472,
+        "unknown": 0.224945068359375
+      },
+      {
+        "view": "orbit-0",
+        "exact": true,
+        "ms": 25.25368006899953,
+        "unknown": 0.1865234375
+      },
+      {
+        "view": "orbit-45",
+        "exact": true,
+        "ms": 21.575661841779947,
+        "unknown": 0.1895904541015625
+      },
+      {
+        "view": "orbit-90",
+        "exact": true,
+        "ms": 23.44975108280778,
+        "unknown": 0.192657470703125
+      },
+      {
+        "view": "orbit-135",
+        "exact": true,
+        "ms": 27.45465887710452,
+        "unknown": 0.152740478515625
+      },
+      {
+        "view": "orbit-180",
+        "exact": true,
+        "ms": 30.798397958278656,
+        "unknown": 0.1093597412109375
+      },
+      {
+        "view": "orbit-225",
+        "exact": true,
+        "ms": 31.7640476860106,
+        "unknown": 0.0837554931640625
+      },
+      {
+        "view": "orbit-270",
+        "exact": true,
+        "ms": 32.16037806123495,
+        "unknown": 0.10272216796875
+      },
+      {
+        "view": "orbit-315",
+        "exact": true,
+        "ms": 30.70180770009756,
+        "unknown": 0.1490478515625
+      }
+    ],
+    "frame": 239
+  }
+}
